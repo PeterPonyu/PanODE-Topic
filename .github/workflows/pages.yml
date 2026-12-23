@@ -1,0 +1,97 @@
+name: Deploy GitHub Pages
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+    branches: [master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - name: Validate static docs
+        run: |
+          set -euo pipefail
+          test -f docs/index.html
+          test -f docs/.nojekyll
+          if find docs \( -iname 'PEERJ_REVIEWER_FAQ.md' -o -iname 'PEERJ_PORTAL_INPUTS.txt' \) | grep -q .; then
+            echo 'internal file in docs/' >&2
+            exit 1
+          fi
+          if [ -d docs/superpowers ]; then
+            echo 'internal folder in docs/' >&2
+            exit 1
+          fi
+          if grep -R --include='*.html' --include='*.js' --include='*.css' -F 'github.com/PeterPonyu/HetCLOP' docs; then
+            echo 'link to a private repository' >&2
+            exit 1
+          fi
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          root = Path("docs")
+          html = list(root.rglob("*.html"))
+          assert html, "no html"
+          # The page describes the software and has no results: no scores, no figures except its own drawing.
+          leaks = [
+              re.compile(r"\b(NMI|ARI|ASW|DAV)\b"),
+              re.compile(r"\b0\.[1-9]\d{2}\b"),  # a score with three decimals
+              re.compile(r"\bFig(ure|\.)?\s*\d", re.I),
+              re.compile(r"\bTables?\s+[IVXL\d]+\b"),
+          ]
+          own_pictures = {root / "mark.svg", root / "og.png"}  # the sign and the preview picture, drawn for the page
+          for address in ("results", "methods", "evidence", "claims", "figures"):
+              assert (root / address / "index.html").is_file(), f"address of the earlier page is missing: {address}/"
+          for path in root.rglob("*"):
+              if path.is_dir():
+                  continue
+              if path.suffix.lower() in {".png", ".pdf", ".svg", ".jpg", ".jpeg", ".webp"} and path not in own_pictures:
+                  raise SystemExit(f"picture that does not belong to the page: {path}")
+              if path.suffix.lower() not in {".html", ".txt"}:
+                  continue
+              text = path.read_text(encoding="utf-8", errors="replace")
+              for rx in leaks:
+                  if rx.search(text):
+                      raise SystemExit(f"{rx.pattern} in {path}")
+          print(f"ok {len(html)} html files, no results on the page")
+          PY
+      - name: Get the earlier version of the site (December 2026)
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        if: github.event_name != 'pull_request'
+        with:
+          ref: earlier-site
+          path: earlier-site
+          persist-credentials: false
+
+      - name: Put it under earlier/
+        if: github.event_name != 'pull_request'
+        run: rm -rf earlier-site/.git && mv earlier-site docs/earlier
+
+      - name: Upload Pages artifact
+        if: github.event_name != 'pull_request'
+        uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa # v3
+        with:
+          path: docs
+
+  deploy:
+    if: github.event_name != 'pull_request'
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e # v4

@@ -177,3 +177,6 @@ credentials.*
 .tabnine/
 *.ai-cache
 
+# ── The page in docs/ needs its typeface and its preview picture ─────────────
+!docs/fonts/
+!docs/og.png

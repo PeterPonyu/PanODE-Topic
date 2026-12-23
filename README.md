@@ -2,6 +2,8 @@
 
 Topic-flow-matching models for interpretable single-cell representation learning.
 
+The page https://peterponyu.github.io/PanODE-Topic/ explains the model with a drawing to try out, and shows how to run the code. It is plain HTML in `docs/`. There is no article yet, and the page has no results.
+
 The repository currently focuses on the `Topic-FM` family:
 - `Topic-FM-Base`
 - `Topic-FM-Transformer`
@@ -56,10 +58,12 @@ PanODE-Topic/
 
 ## Running
 
+Run the commands in the main folder of the repository.
+
 ```bash
-python benchmarks/runners/benchmark_base.py --series topic --data-path <dataset-path>
-python benchmarks/runners/benchmark_base.py --models Topic-FM-Transformer Pure-VAE --data-path <dataset-path>
-python benchmarks/runners/benchmark_crossdata.py --datasets <dataset-key> <dataset-key>
+python -m benchmarks.runners.benchmark_base --series topic --data-path <dataset-path>
+python -m benchmarks.runners.benchmark_base --models Topic-FM-Transformer Pure-VAE --data-path <dataset-path>
+python -m benchmarks.runners.benchmark_crossdata --datasets <dataset-key> <dataset-key>
 ```
 
 ## Notes

@@ -1,13 +1,11 @@
-# Static site source
+# Source of the earlier page
 
-Next.js App Router static export used to build this repository's GitHub Pages site.
+This Next.js app made the GitHub Pages site of this repository until December 2026. The present page is plain HTML, CSS and JavaScript in `../docs/`; nothing here is needed for it.
 
-The export is a public-code companion page: model families, runners, and directory layout. It is not a journal article and does not publish manuscript figures or evaluation-score tables.
-
-From this directory:
+To look at the earlier page:
 
 ```bash
 npm ci
-npm run build
+npm run build    # writes out/
 npm run verify
 ```
