@@ -2,7 +2,9 @@
 
 Topic-flow-matching models for interpretable single-cell representation learning.
 
-The page https://peterponyu.github.io/PanODE-Topic/ explains the model with a drawing to try out, and shows how to run the code. It is plain HTML in `docs/`. There is no article yet, and the page has no results.
+The page https://peterponyu.github.io/PanODE-Topic/ explains the model with a drawing to try out, and shows how to run the code. It is plain HTML in `docs/`. The page has no results; they are in the preprint:
+
+> Fu Z. *Simplex-Constrained Neural Topic VAEs with Flow Refinement for Interpretable Single-Cell Gene-Program Discovery*. bioRxiv preprint (2026). [doi:10.64898/2026.03.26.714651](https://doi.org/10.64898/2026.03.26.714651)
 
 The repository currently focuses on the `Topic-FM` family:
 - `Topic-FM-Base`
