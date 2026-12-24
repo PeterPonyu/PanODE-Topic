@@ -25,7 +25,7 @@ export default function PageShell({
 export function ClaimBlock() {
   return (
     <section className="rounded-xl border border-indigo-100 bg-indigo-50/40 p-5">
-      <h2 className="font-mono text-sm font-semibold text-indigo-900">Public code page</h2>
+      <h2 className="font-mono text-sm font-semibold text-indigo-900">Contents</h2>
       <p className="mt-3 text-sm leading-6 text-slate-700">{SITE.primaryClaim}</p>
     </section>
   );

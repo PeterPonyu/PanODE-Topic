@@ -3,11 +3,7 @@ import { SITE } from '@/lib/site';
 
 export default function ResultsPage() {
   return (
-    <PageShell title="Repository layout" kicker="Public directories">
-      <p>
-        This site does not host manuscript figures or evaluation tables. The public repository
-        layout is:
-      </p>
+    <PageShell title="Repository layout" kicker="Directories">
       <pre className="overflow-x-auto rounded-xl border border-slate-200 bg-slate-50 p-4 font-mono text-[13px] leading-6 text-slate-800">
         <code>{`PanODE-Topic/
 ├── models/        Topic-FM, Topic, and Pure-VAE implementations
