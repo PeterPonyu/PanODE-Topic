@@ -1,5 +1,5 @@
 /**
- * PanODE-Topic public code page. Do not put unpublished metric locks or figures here.
+ * Texts of the PanODE-Topic page.
  */
 export const SITE = {
   slug: 'PanODE-Topic',

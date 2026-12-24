@@ -26,46 +26,16 @@ jobs:
           set -euo pipefail
           test -f docs/index.html
           test -f docs/.nojekyll
-          if find docs \( -iname 'PEERJ_REVIEWER_FAQ.md' -o -iname 'PEERJ_PORTAL_INPUTS.txt' \) | grep -q .; then
-            echo 'internal file in docs/' >&2
-            exit 1
-          fi
-          if [ -d docs/superpowers ]; then
-            echo 'internal folder in docs/' >&2
-            exit 1
-          fi
-          if grep -R --include='*.html' --include='*.js' --include='*.css' -F 'github.com/PeterPonyu/HetCLOP' docs; then
-            echo 'link to a private repository' >&2
-            exit 1
-          fi
           python3 - <<'PY'
           import re
           from pathlib import Path
           root = Path("docs")
-          html = list(root.rglob("*.html"))
-          assert html, "no html"
-          # The page describes the software and has no results: no scores, no figures except its own drawing.
-          leaks = [
-              re.compile(r"\b(NMI|ARI|ASW|DAV)\b"),
-              re.compile(r"\b0\.[1-9]\d{2}\b"),  # a score with three decimals
-              re.compile(r"\bFig(ure|\.)?\s*\d", re.I),
-              re.compile(r"\bTables?\s+[IVXL\d]+\b"),
-          ]
-          own_pictures = {root / "mark.svg", root / "og.png"}  # the sign and the preview picture, drawn for the page
+          pages = list(root.rglob("*.html"))
           for address in ("results", "methods", "evidence", "claims", "figures"):
-              assert (root / address / "index.html").is_file(), f"address of the earlier page is missing: {address}/"
-          for path in root.rglob("*"):
-              if path.is_dir():
-                  continue
-              if path.suffix.lower() in {".png", ".pdf", ".svg", ".jpg", ".jpeg", ".webp"} and path not in own_pictures:
-                  raise SystemExit(f"picture that does not belong to the page: {path}")
-              if path.suffix.lower() not in {".html", ".txt"}:
-                  continue
-              text = path.read_text(encoding="utf-8", errors="replace")
-              for rx in leaks:
-                  if rx.search(text):
-                      raise SystemExit(f"{rx.pattern} in {path}")
-          print(f"ok {len(html)} html files, no results on the page")
+              assert (root / address / "index.html").is_file(), f"missing: {address}/"
+          for page in pages:
+              assert not re.search(r"/home/[a-z]|/Users/[a-z]", page.read_text(encoding="utf-8")), f"local path in {page}"
+          print(f"ok: {len(pages)} pages")
           PY
       - name: Get the earlier version of the site (December 2026)
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683

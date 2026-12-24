@@ -14,4 +14,4 @@ if (existsSync(figuresDir)) {
   }
 }
 
-console.log('post-export: wrote out/.nojekyll and stripped unpublished rasters');
+console.log('post-export: wrote out/.nojekyll and removed pictures');

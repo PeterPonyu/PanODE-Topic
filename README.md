@@ -1,23 +1,22 @@
 # PanODE-Topic
 
-Topic-flow-matching models for interpretable single-cell representation learning.
+Neural topic models with flow matching for single-cell data: each cell is a mixture of topics, and each topic is a list of gene weights.
 
-The page https://peterponyu.github.io/PanODE-Topic/ explains the model with a drawing to try out, and shows how to run the code. It is plain HTML in `docs/`. The page has no results; they are in the preprint:
+Project page with an interactive illustration: <https://peterponyu.github.io/PanODE-Topic/>
+
+Preprint:
 
 > Fu Z. *Simplex-Constrained Neural Topic VAEs with Flow Refinement for Interpretable Single-Cell Gene-Program Discovery*. bioRxiv preprint (2026). [doi:10.64898/2026.03.26.714651](https://doi.org/10.64898/2026.03.26.714651)
 
-The repository currently focuses on the `Topic-FM` family:
+The repository contains the `Topic-FM` family:
 - `Topic-FM-Base`
 - `Topic-FM-Transformer`
 - `Topic-FM-Contrastive`
 - `Topic-FM-GAT` (optional, when graph dependencies are installed)
 
-Matched baselines are included through the `Pure-VAE` family.
+The `Pure-VAE` family provides matched baselines.
 
-## Repository Layout Highlights
-
-This intentionally non-exhaustive overview lists the main public-facing areas
-and omits local data paths, generated outputs, and registry-specific details.
+## Repository layout
 
 ```text
 PanODE-Topic/
@@ -72,5 +71,4 @@ python -m benchmarks.runners.benchmark_crossdata --datasets <dataset-key> <datas
 
 - For base or single-dataset runs, pass a local dataset with `--data-path`.
 - For cross-dataset runs, `--datasets` selects configured registry keys; align your local registry/config before running those workflows.
-- README examples use placeholders for local data and registry-specific values.
-- The maintained benchmark registry targets the Topic-FM and Pure-VAE families.
+- The benchmark registry contains the Topic-FM and Pure-VAE families.

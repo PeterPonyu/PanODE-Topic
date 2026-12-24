@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>PanODE-Topic: topic models for single-cell data</title>
+<title>PanODE-Topic: neural topic models for single-cell data</title>
 <script src="theme.js"></script>
-<meta name="description" content="Research code that describes every cell as a mixture of topics and every topic as a list of gene weights, with flow matching as an extra step.">
+<meta name="description" content="Python code for neural topic models of single-cell data: each cell as a mixture of topics and each topic as a list of gene weights, with flow matching.">
 <link rel="canonical" href="https://peterponyu.github.io/PanODE-Topic/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="PanODE-Topic">
-<meta property="og:title" content="PanODE-Topic: topic models for single-cell data">
-<meta property="og:description" content="Research code that describes every cell as a mixture of topics and every topic as a list of gene weights, with flow matching as an extra step.">
+<meta property="og:title" content="PanODE-Topic: neural topic models for single-cell data">
+<meta property="og:description" content="Python code for neural topic models of single-cell data: each cell as a mixture of topics and each topic as a list of gene weights, with flow matching.">
 <meta property="og:url" content="https://peterponyu.github.io/PanODE-Topic/">
 <meta property="og:image" content="https://peterponyu.github.io/PanODE-Topic/og.png">
 <meta property="og:image:width" content="1200">
@@ -27,55 +27,55 @@
 <a class="f-skip" href="#main">Skip to the content</a>
 <header class="f-head"><div class="f-wrap">
 <a class="f-brand" href="./"><img src="mark.svg" alt="" width="30" height="30">PanODE-Topic</a>
-<nav class="f-nav" aria-label="On this page"><a href="#parts" data-kind="metrics">How it works</a><a href="#run" data-kind="code"><span><span class="wide">Get and run</span><span class="narrow">Run</span></span></a><a href="#output" data-kind="data"><span><span class="wide">What comes out</span><span class="narrow">Output</span></span></a><a href="#related" data-kind="methods"><span>Related<span class="wide"> pages</span></span></a><a href="https://github.com/PeterPonyu/PanODE-Topic">GitHub</a></nav>
+<nav class="f-nav" aria-label="On this page"><a href="#parts" data-kind="metrics">Method</a><a href="#run" data-kind="code"><span>Use</span></a><a href="#output" data-kind="data"><span>Output</span></a><a href="#related" data-kind="methods"><span>Related<span class="wide"> pages</span></span></a><a href="https://github.com/PeterPonyu/PanODE-Topic">GitHub</a></nav>
 <button class="f-theme" data-theme-toggle aria-label="Light or dark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor"/></svg></button>
 </div></header>
 <main id="main">
 <div class="f-wrap top" data-kind="metrics">
-<div class="f-head-block"><h1>PanODE-Topic: every cell is<br> a mixture of topics</h1>
-<p class="f-lead">PanODE-Topic is research code for topic models of single-cell data. A cell is described by its shares of a few topics, and a topic is a list of gene weights: drag the cell in the triangle and see how its expected gene profile follows.</p></div>
-<div class="go"><p>Python code with PyTorch and scanpy</p><div class="f-row"><a class="f-btn" href="#run">Get the code and run</a><a class="f-btn is-quiet" href="https://github.com/PeterPonyu/PanODE-Topic">Code on GitHub</a></div></div>
+<div class="f-head-block"><h1>PanODE-Topic: neural topic models<br> for single-cell data</h1>
+<p class="f-lead">PanODE-Topic describes each cell by its shares of a few topics and each topic by a list of gene weights. Flow matching refines the shares.</p></div>
+<div class="go"><p>Python code with PyTorch and scanpy</p><div class="f-row"><a class="f-btn" href="#run">Use</a><a class="f-btn is-quiet" href="https://github.com/PeterPonyu/PanODE-Topic">Code on GitHub</a></div></div>
 <figure class="f-stage" id="drawing">
 <div class="mix">
-<div><h2>The shares of one cell</h2>
+<div><h2>Topic shares of one cell</h2>
 <svg class="triangle"></svg>
-<div class="mixes"><button type="button" class="f-btn is-quiet" data-mix="1 0 0"><span><span class="wide">Only topic</span><span class="narrow">Topic</span> 1</span></button><button type="button" class="f-btn is-quiet" data-mix="0 1 1">Topics 2 and 3</button><button type="button" class="f-btn is-quiet" data-mix="1 1 1"><span>All three<span class="wide"> alike</span></span></button></div></div>
-<div><h2>What each topic adds to its genes</h2>
+<div class="mixes"><button type="button" class="f-btn is-quiet" data-mix="1 0 0">Topic 1</button><button type="button" class="f-btn is-quiet" data-mix="0 1 1">Topics 2 and 3</button><button type="button" class="f-btn is-quiet" data-mix="1 1 1"><span>Equal<span class="wide"> shares</span></span></button></div></div>
+<div><h2>Contribution of each topic to the gene profile</h2>
 <svg class="profiles" role="img" aria-label="Sixteen genes in four rows. The first three rows show the gene weights of the topics, pale, and the part that the cell takes from each, solid. The last row stacks these parts: the expected profile of the cell."></svg></div>
 </div>
-<figcaption>Drawing, not data. The coloured lines from the cell to the sides are its shares; together they are always as long as the triangle is high. A pale bar is the weight of a gene in the topic, the solid part is what this cell takes of it. Topics and genes are made up, and the faint cells are random draws from the kind of prior that the model uses. The package uses ten topics unless you ask for another number, and learns them from the counts.</figcaption>
-<noscript><p>The drawing needs JavaScript. The rest of the page does not.</p></noscript>
+<figcaption>Illustration with three simulated topics. Drag the cell to change its shares. Coloured lines: shares of the cell. Pale bars: gene weights of the topic. Solid bars: contribution to the cell. Faint cells: random draws from a Dirichlet-type prior. The package learns ten topics from the counts by default.</figcaption>
+<noscript><p>The illustration requires JavaScript.</p></noscript>
 </figure>
 </div>
 
 <section class="f-section" id="parts" data-kind="metrics"><div class="f-wrap">
-<h2>How the model works</h2>
-<dl class="parts"><div><dt>Shares of topics <code>theta</code></dt><dd>An encoder reads the counts of a cell and gives one number per topic; a softmax turns them into shares that add up to 1. A Dirichlet prior, written as a logistic normal, keeps the shares from drifting.</dd></div>
-<div><dt>Genes of a topic <code>beta</code></dt><dd>Every topic has a weight for every gene, and its weights add up to 1 as well. The decoder is only the product of shares and weights, so each topic can be read as a list of genes.</dd></div>
-<div><dt>Fit to the counts</dt><dd>The counts of a cell are compared with this profile under a multinomial distribution. The number of counts in a cell therefore does not change its shares.</dd></div>
-<div><dt>Flow matching</dt><dd>The Topic-FM models also learn a flow that moves noise towards the encoded cells, in the space before the softmax. Its weight grows after the first 50 epochs, and at the end it smooths the shares.</dd></div></dl>
-<div class="f-tablebox"><table class="f-table pairs"><thead><tr><th scope="col">Encoder</th><th scope="col">With topics and flow matching</th><th scope="col">Without, for comparison</th></tr></thead><tbody>
-<tr><th scope="row">Fully connected layers</th><td data-l="with topics"><code>Topic-FM-Base</code></td><td data-l="without"><code>Pure-VAE</code></td></tr>
-<tr><th scope="row">Self-attention</th><td data-l="with topics"><code>Topic-FM-Transformer</code></td><td data-l="without"><code>Pure-Transformer-VAE</code></td></tr>
-<tr><th scope="row">Fully connected layers and momentum contrast</th><td data-l="with topics"><code>Topic-FM-Contrastive</code></td><td data-l="without"><code>Pure-Contrastive-VAE</code></td></tr>
-<tr><th scope="row">Graph attention on neighbouring cells</th><td data-l="with topics"><code>Topic-FM-GAT</code></td><td data-l="without"></td></tr>
+<h2>Method</h2>
+<dl class="parts"><div><dt>Topic shares <code>theta</code></dt><dd>An encoder maps the counts of a cell to one value per topic, and a softmax converts the values into shares that sum to 1. The prior is a Dirichlet distribution in logistic-normal form.</dd></div>
+<div><dt>Gene weights <code>beta</code></dt><dd>Each topic has a weight for every gene, and its weights sum to 1. The decoder is the product of shares and weights, so each topic can be read as a list of genes.</dd></div>
+<div><dt>Likelihood</dt><dd>The counts of a cell follow a multinomial distribution with this profile, so the total count of a cell does not affect its shares.</dd></div>
+<div><dt>Flow matching</dt><dd>The Topic-FM models also learn a flow from noise to the encoded cells in the space before the softmax. Its weight increases after the first 50 epochs, and at the end it smooths the shares.</dd></div></dl>
+<div class="f-tablebox"><table class="f-table pairs"><thead><tr><th scope="col">Encoder</th><th scope="col">Topics and flow matching</th><th scope="col">Baseline</th></tr></thead><tbody>
+<tr><th scope="row">Fully connected layers</th><td data-l="topics"><code>Topic-FM-Base</code></td><td data-l="baseline"><code>Pure-VAE</code></td></tr>
+<tr><th scope="row">Self-attention</th><td data-l="topics"><code>Topic-FM-Transformer</code></td><td data-l="baseline"><code>Pure-Transformer-VAE</code></td></tr>
+<tr><th scope="row">Fully connected layers and momentum contrast</th><td data-l="topics"><code>Topic-FM-Contrastive</code></td><td data-l="baseline"><code>Pure-Contrastive-VAE</code></td></tr>
+<tr><th scope="row">Graph attention on neighbouring cells</th><td data-l="topics"><code>Topic-FM-GAT</code></td><td data-l="baseline"></td></tr>
 </tbody></table></div>
-<p class="after">The models with topics have a Dirichlet prior, the others a Gaussian one. <code>Topic-FM-GAT</code> needs PyTorch Geometric.</p>
+<p class="after">The topic models have a Dirichlet prior, the baselines a Gaussian prior. <code>Topic-FM-GAT</code> requires PyTorch Geometric.</p>
 </div></section>
 
 <section class="f-section" id="run" data-kind="code"><div class="f-wrap">
-<h2>Get the code and run</h2><p class="intro">The code is used from a clone of the repository; run the commands in its main folder. Your data are an AnnData file (<code>.h5ad</code>) with raw counts. A run on several data sets takes their names from the registry, <code>benchmarks/<wbr>dataset_registry.py</code>.</p>
+<h2>Use</h2><p class="intro">The commands run in the main folder of a clone of the repository. The input is an AnnData file (<code>.h5ad</code>) with raw counts. Runs on several data sets take the names from <code>benchmarks/<wbr>dataset_registry.py</code>.</p>
 <div class="codes is-columns">
 <div><div class="code"><div class="code-head"><h3>Clone</h3></div>
 <pre class="f-code">git clone https://github.com/PeterPonyu/PanODE-Topic.git
 cd PanODE-Topic</pre></div>
-<div class="code settings"><div class="code-head"><h3>Settings unless you change them</h3></div><dl class="f-facts"><div><dt>Cells</dt><dd>at most 3,000</dd></div><div><dt>Genes</dt><dd>the 3,000 most variable</dd></div><div><dt>Topics</dt><dd>10</dd></div><div><dt>Epochs</dt><dd>1,000</dd></div><div><dt>Batch</dt><dd>128 cells</dd></div><div><dt>Learning rate</dt><dd>0.001</dd></div><div><dt>Weight of the prior</dt><dd>0.01</dd></div><div><dt>Flow matching</dt><dd>from epoch 50, <span class="keep">weight 0.1</span></dd></div></dl></div></div>
+<div class="code settings"><div class="code-head"><h3>Default settings</h3></div><dl class="f-facts"><div><dt>Cells</dt><dd>at most 3,000</dd></div><div><dt>Genes</dt><dd>the 3,000 most variable</dd></div><div><dt>Topics</dt><dd>10</dd></div><div><dt>Epochs</dt><dd>1,000</dd></div><div><dt>Batch</dt><dd>128 cells</dd></div><div><dt>Learning rate</dt><dd>0.001</dd></div><div><dt>Weight of the prior</dt><dd>0.01</dd></div><div><dt>Flow matching</dt><dd>from epoch 50, <span class="keep">weight 0.1</span></dd></div></dl></div></div>
 <div><div class="code"><div class="code-head"><h3>One data set</h3></div>
 <pre class="f-code"><span class="c"># all Topic-FM models</span>
 python -m benchmarks.runners.benchmark_base \
   --series topic --data-path &lt;dataset-path&gt;
 
-<span class="c"># with and without topics</span>
+<span class="c"># topic model and baseline</span>
 python -m benchmarks.runners.benchmark_base \
   --models Topic-FM-Transformer Pure-VAE \
   --data-path &lt;dataset-path&gt;</pre></div>
@@ -87,27 +87,27 @@ python -m benchmarks.runners.benchmark_crossdata \
 </div></section>
 
 <section class="f-section" id="output" data-kind="data"><div class="f-wrap">
-<h2>What comes out</h2><p class="intro">A run writes to <code>benchmarks/benchmark_results/</code>. The file names carry the name of your data, the number of cells, the settings and the time. From Python, the trained model gives the shares and the gene lists.</p>
-<div class="f-tablebox"><table class="f-table is-stack"><thead><tr><th scope="col">File or call</th><th scope="col">Shape</th><th scope="col">What it holds</th></tr></thead><tbody>
-<tr><td class="is-call"><code>model.<wbr>extract_latent(loader)["latent"]</code></td><td class="is-shape">cells × topics</td><td class="is-main">The shares of the topics in every cell; each row adds up to 1.</td></tr>
-<tr><td class="is-call"><code>model.<wbr>get_topic_word_distribution()</code></td><td class="is-shape">topics × genes</td><td class="is-main">The gene weights of every topic; each row adds up to 1.</td></tr>
-<tr><td class="is-call"><code>model.<wbr>get_top_words_per_topic(genes, n_words=10)</code></td><td class="is-shape">10 per topic</td><td class="is-main">The genes with the largest weights, with their weights.</td></tr>
-<tr><td class="is-call"><code>models/…​.pt</code></td><td class="is-shape">one per model</td><td class="is-main">The trained weights, with <code>…_history.json</code>: the loss and its parts for every epoch.</td></tr>
-<tr><td class="is-call"><code>base/csv/topic/results_….csv</code></td><td class="is-shape">one row per model</td><td class="is-main">Training time, size of the model and the scores of its latent space.</td></tr>
-<tr><td class="is-call"><code>base/meta/topic/run_….json</code></td><td class="is-shape">one per run</td><td class="is-main">All settings of the run.</td></tr>
-<tr><td class="is-call"><code>base/plots/topic/umap_….png</code></td><td class="is-shape">one panel per model</td><td class="is-main">The latent spaces as UMAP, and a bar chart of the scores next to it.</td></tr>
+<h2>Output</h2><p class="intro">A run writes to <code>benchmarks/benchmark_results/</code>. The file names contain the name of the data, the number of cells, the settings and the time. In Python, the trained model returns the shares and the gene lists.</p>
+<div class="f-tablebox"><table class="f-table is-stack"><thead><tr><th scope="col">File or call</th><th scope="col">Shape</th><th scope="col">Content</th></tr></thead><tbody>
+<tr><td class="is-call"><code>model.<wbr>extract_latent(loader)["latent"]</code></td><td class="is-shape">cells × topics</td><td class="is-main">Topic shares of each cell; rows sum to 1.</td></tr>
+<tr><td class="is-call"><code>model.<wbr>get_topic_word_distribution()</code></td><td class="is-shape">topics × genes</td><td class="is-main">Gene weights of each topic; rows sum to 1.</td></tr>
+<tr><td class="is-call"><code>model.<wbr>get_top_words_per_topic(genes, n_words=10)</code></td><td class="is-shape">10 per topic</td><td class="is-main">Genes with the largest weights, with their weights.</td></tr>
+<tr><td class="is-call"><code>models/…​.pt</code></td><td class="is-shape">one per model</td><td class="is-main">Trained weights; <code>…_history.json</code> contains the loss and its terms for each epoch.</td></tr>
+<tr><td class="is-call"><code>base/csv/topic/results_….csv</code></td><td class="is-shape">one row per model</td><td class="is-main">Training time, model size and scores of the latent space.</td></tr>
+<tr><td class="is-call"><code>base/meta/topic/run_….json</code></td><td class="is-shape">one per run</td><td class="is-main">Settings of the run.</td></tr>
+<tr><td class="is-call"><code>base/plots/topic/umap_….png</code></td><td class="is-shape">one panel per model</td><td class="is-main">UMAP plots of the latent spaces and a bar chart of the scores.</td></tr>
 </tbody></table></div>
 </div></section>
 
 <section class="f-section" id="about"><div class="f-wrap f-two is-even">
-<div id="related"><h2>Where it belongs</h2><p class="intro">PanODE-Topic is one of several method packages by the same author. The pages below hold what you need before and after a run.</p>
-<ul class="related"><li data-kind="data"><a class="f-link" href="/scportal/datasets/">Data sets</a><span>Public single-cell studies with their GEO numbers, to try it on.</span></li>
-<li data-kind="metrics"><a class="f-link" href="/liora-ui/metrics/">Metrics</a><span>What the scores of a latent space measure.</span></li>
-<li data-kind="methods"><a class="f-link" href="/PanODE-DPMM/">PanODE-DPMM</a><span>The sister project: groups of cells without a fixed number.</span></li>
-<li data-kind="methods"><a class="f-link" href="/MoCoO/">MoCoO</a><span>A count model with momentum contrast and a neural ODE.</span></li>
-<li data-kind="code"><a class="f-link" href="/#soft">All packages</a><span>The published methods, each with its paper and its code.</span></li></ul></div>
-<div><h2>Requirements, licence, code</h2>
-<dl class="f-facts"><div><dt>Written in</dt><dd>Python with PyTorch</dd></div><div><dt>Also needed</dt><dd>scanpy, anndata, scikit-learn, SciPy, NumPy, pandas</dd></div><div><dt>Optional</dt><dd>PyTorch Geometric, for the GAT model</dd></div><div><dt>Licence</dt><dd>None stated in the repository; please ask before you reuse the code</dd></div><div><dt>Code</dt><dd><a href="https://github.com/PeterPonyu/PanODE-Topic">PeterPonyu/<wbr>PanODE-Topic</a></dd></div><div><dt>How to cite</dt><dd>Fu, Z. (2026). <i>Simplex-Constrained Neural Topic VAEs with Flow Refinement for Interpretable Single-Cell Gene-Program Discovery.</i> bioRxiv preprint. <a href="https://doi.org/10.64898/2026.03.26.714651">doi:10.64898/<wbr>2026.03.26.714651</a></dd></div></dl></div>
+<div id="related"><h2>Related pages</h2>
+<ul class="related"><li data-kind="data"><a class="f-link" href="/scportal/datasets/">Data sets</a><span>Public single-cell data sets with GEO accessions.</span></li>
+<li data-kind="metrics"><a class="f-link" href="/liora-ui/metrics/">Metrics</a><span>Definitions of latent space scores.</span></li>
+<li data-kind="methods"><a class="f-link" href="/PanODE-DPMM/">PanODE-DPMM</a><span>Dirichlet process mixture autoencoders.</span></li>
+<li data-kind="methods"><a class="f-link" href="/MoCoO/">MoCoO</a><span>Momentum contrast and neural ODEs for counts.</span></li>
+<li data-kind="code"><a class="f-link" href="/#soft">All packages</a><span>Published methods with articles and code.</span></li></ul></div>
+<div><h2>Requirements and citation</h2>
+<dl class="f-facts"><div><dt>Written in</dt><dd>Python with PyTorch</dd></div><div><dt>Dependencies</dt><dd>scanpy, anndata, scikit-learn, SciPy, NumPy, pandas</dd></div><div><dt>Optional</dt><dd>PyTorch Geometric, for the GAT model</dd></div><div><dt>Code</dt><dd><a href="https://github.com/PeterPonyu/PanODE-Topic">PeterPonyu/<wbr>PanODE-Topic</a></dd></div><div><dt>Citation</dt><dd>Fu, Z. (2026). <i>Simplex-Constrained Neural Topic VAEs with Flow Refinement for Interpretable Single-Cell Gene-Program Discovery.</i> bioRxiv preprint. <a href="https://doi.org/10.64898/2026.03.26.714651">doi:10.64898/<wbr>2026.03.26.714651</a></dd></div></dl></div>
 </div></section>
 </main>
 <footer class="f-foot"><div class="f-wrap"><a href="https://peterponyu.github.io/">Zeyu Fu</a><a href="https://github.com/PeterPonyu/PanODE-Topic">Code on GitHub</a><a href="/PanODE-Topic/earlier/">Earlier version of this site</a></div></footer>
