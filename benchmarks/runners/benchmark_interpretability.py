@@ -3,8 +3,8 @@
 Quantitative Interpretability Benchmark (E3)
 
 Computes topic coherence (NPMI) and gene set enrichment breadth for
-prior-based models across multiple datasets, providing the quantitative
-interpretability metric requested by the reviewer.
+prior-based models across multiple datasets, as a quantitative measure of
+interpretability.
 
 Metrics:
 1. Topic Coherence (NPMI): Measures co-occurrence of top genes within each

@@ -86,7 +86,7 @@ save_pdf_std <- function(p, file, plot_w_in, plot_h_in, base_size = STD_BASE_SIZ
 ## 规则:逐子图独立实测(保留各子图自有 theme),列宽 = 该列各子图实测宽
 ## 最大值,行高同理;画布 = 各列宽之和 x 各行高之和。
 
-## 保留子图自有 theme 的 fit(tessera 模式):std_theme 先应用,p$theme 后挂回
+## 保留子图自有 theme 的 fit(保留主题模式):std_theme 先应用,p$theme 后挂回
 fit_panel_keep <- function(p, plot_w_in, plot_h_in, base_size = STD_BASE_SIZE) {
   th <- p$theme
   g <- ggplotGrob(p + std_theme(base_size) + th)

@@ -390,7 +390,7 @@ def load_dynamics_history(model_name, dataset="setty"):
 
 
 # ═══════════════════════════════════════════════════════════════════════════════
-# New experiment loaders (reviewer revisions)
+# Loaders of the additional experiments
 # ═══════════════════════════════════════════════════════════════════════════════
 
 def load_scalability_csv():
